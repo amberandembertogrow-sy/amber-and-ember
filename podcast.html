@@ -9,7 +9,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" type="image/png" href="image_fb81ea3.png" />
+  <link rel="canonical" href="https://amberandember.org/podcast.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Amber &amp; Ember" />
+  <meta property="og:title" content="Podcast | Amber &amp; Ember" />
+  <meta property="og:description" content="Weekly 15-20 minute episodes of direct teaching for young believers: conversation grounded in Scripture that helps you study it and live it, open to any believer who wants to grow." />
+  <meta property="og:url" content="https://amberandember.org/podcast.html" />
+  <meta property="og:image" content="https://amberandember.org/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <script src="https://f.convertkit.com/ckjs/ck.5.js" async></script>
 </head>
 <body>
 
@@ -49,7 +60,7 @@
   <div class="page-header">
     <div class="section-eyebrow">Audio</div>
     <h1>Podcast</h1>
-    <p>Launching very soon. Sign up below to hear the moment it's live.</p>
+    <p>Starting January 2027. The intro and the first episode are ready, so sign up below and we'll send you the link when they go live.</p>
   </div>
 
   <section>
@@ -63,15 +74,33 @@
       </div>
       <div class="coming-panel-aside">
         <p>Sign up to hear when we launch</p>
-        <a href="index.html#stay-connected" class="btn-primary" style="font-size:0.72rem;padding:0.7rem 1.5rem;">Notify Me</a>
+        <a data-ae-link="spotify" class="btn-primary" style="font-size:0.72rem;padding:0.7rem 1.5rem;margin-bottom:0.75rem;" hidden>Listen on Spotify</a>
+        <a href="#signup" class="btn-primary" style="font-size:0.72rem;padding:0.7rem 1.5rem;">Notify Me</a>
       </div>
     </div>
   </section>
 
+  <section class="contact" id="signup">
+    <div class="section-eyebrow">Stay Connected</div>
+    <h2 class="section-heading">Hear the first episode when it's out.</h2>
+    <p class="section-body">Leave your email and we'll send you the link the day the podcast goes live.</p>
+    <form class="contact-form seva-form"
+          action="https://app.kit.com/forms/9544084/subscriptions"
+          method="post"
+          data-sv-form="9544084"
+          data-uid="56bbfce286"
+          data-format="inline"
+          data-version="5">
+      <input type="email" name="email_address" placeholder="your@email.com" aria-label="Email address" required autocomplete="email" />
+      <button type="submit">Notify Me</button>
+    </form>
+  </section>
+
   <footer style="background:var(--charcoal);padding:2rem 4rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
     <a href="index.html" style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:rgba(250,246,238,0.5);text-decoration:none;">Amber <span style="color:var(--amber);">&amp;</span> Ember</a>
-    <p style="font-size:0.75rem;color:rgba(250,246,238,0.25);">&copy; 2025 Amber &amp; Ember</p>
+    <p style="font-size:0.75rem;color:rgba(250,246,238,0.25);">&copy; Amber &amp; Ember</p>
   </footer>
+  <script src="links.js"></script>
 
   <script>
     function toggleNav() { document.getElementById('navLinks').classList.toggle('open'); }

@@ -804,3 +804,16 @@ footer p { font-size: 0.75rem; color: rgba(250,246,238,0.25); letter-spacing: 0.
   .trips-grid { grid-template-columns: 1fr; }
   .trip-modal { padding: 2.5rem 1.5rem; }
 }
+
+/* ---- ACCOUNT LINKS (filled in from links.js) ---- */
+[hidden] { display: none !important; }
+.footer-social { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+.footer-social a { font-size: 0.75rem; letter-spacing: 0.06em; color: rgba(250,246,238,0.6); text-decoration: none; transition: color 0.3s ease; }
+.footer-social a:hover { color: var(--amber); }
+
+/* ---- HOMEPAGE PODCAST CARD ---- */
+.home .hp-podcast { background: transparent; }
+.home .podcast-anchor { max-width: 960px; margin: 0 auto; background: rgba(253,249,243,0.05); border-color: rgba(201,123,46,0.3); }
+.home .podcast-anchor-title { color: rgba(253,249,243,0.95); }
+.home .podcast-anchor-desc { color: var(--text-muted-on-dark); }
+.book-desc { font-size: 0.9rem; line-height: 1.7; color: var(--text-muted); font-weight: 300; margin-bottom: 1.25rem; }
