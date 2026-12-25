@@ -817,3 +817,31 @@ footer p { font-size: 0.75rem; color: rgba(250,246,238,0.25); letter-spacing: 0.
 .home .podcast-anchor-title { color: rgba(253,249,243,0.95); }
 .home .podcast-anchor-desc { color: var(--text-muted-on-dark); }
 .book-desc { font-size: 0.9rem; line-height: 1.7; color: var(--text-muted); font-weight: 300; margin-bottom: 1.25rem; }
+
+/* Watch page: player first, sign-up right under it */
+.watch { padding: 6.5rem 1.5rem 2rem; text-align: center; }
+.watch-inner { max-width: min(960px, calc((100vh - 21rem) * 16 / 9)); min-width: min(100%, 480px); margin: 0 auto; }
+.watch .section-eyebrow { margin-bottom: 1rem; }
+.watch-player { aspect-ratio: 16 / 9; background: #000; border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 0 0 1px var(--rule), 0 20px 70px rgba(201,123,46,0.16); }
+.watch-player iframe, .watch-player img { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.watch h1 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.2; color: var(--ink); margin-top: 1.25rem; }
+.watch-label { font-size: 0.9rem; color: var(--text-muted); margin-top: 0.35rem; }
+.contact.watch-signup { padding: 2.5rem 1.5rem 3rem; }
+.watch-signup .section-body { margin-bottom: 1.5rem; }
+#more, .watch-next { text-align: center; padding: 4.5rem 1.5rem; }
+#more + .watch-next { border-top: 1px solid var(--rule); }
+.watch-next .section-body { margin: 0.75rem auto 2rem; }
+.watch-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-top: 2rem; }
+.watch-item { width: min(100%, 360px); padding: 0; background: none; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.watch-item img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); box-shadow: 0 0 0 1px var(--rule); margin-bottom: 1rem; transition: box-shadow 0.2s; }
+.watch-item:hover img, .watch-item:focus-visible img { box-shadow: 0 0 0 2px var(--amber); }
+.watch-item span { display: block; }
+.watch-item .hub-card-label { margin-bottom: 0.35rem; }
+@media (max-width: 700px) {
+  .watch { padding: 5.25rem 1rem 1.25rem; }
+  .watch .section-eyebrow { margin-bottom: 0.75rem; }
+  .watch h1 { margin-top: 1rem; }
+  .contact.watch-signup { padding: 1.75rem 1.25rem 2.25rem; }
+  .watch-signup .section-heading { font-size: 1.7rem; margin-bottom: 0.5rem; }
+  .watch-signup .section-body { margin-bottom: 1.1rem; }
+}
