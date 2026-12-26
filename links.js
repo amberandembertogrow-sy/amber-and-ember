@@ -37,3 +37,19 @@ var AE_LINKS = {
   });
   (footer.querySelector('.hp-footer-bottom') || footer).appendChild(row);
 })();
+
+// Chat button: use the coal flame and the site's ember orange instead of the picture and blue set in Botpress.
+window.addEventListener('load', function () {
+  var bp = window.botpress;
+  if (!bp || !bp.config) return;
+  function dress() {
+    var look = Object.assign({}, bp.configuration, {
+      fabImage: 'https://amberandember.org/chat-flame.png',
+      botAvatar: 'https://amberandember.org/chat-flame.png',
+      color: '#C2410C'
+    });
+    bp.config({ configuration: look });
+  }
+  if (bp.initialized) dress();
+  else bp.on('webchat:initialized', dress);
+});

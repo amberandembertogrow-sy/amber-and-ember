@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;1,400;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <link rel="canonical" href="https://amberandember.org/podcast.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Amber &amp; Ember" />
@@ -60,48 +60,53 @@
   <div class="page-header">
     <div class="section-eyebrow">The Podcast</div>
     <h1>Ask It Anyway</h1>
-    <p>The Amber &amp; Ember podcast starts Wednesday, January 6, on Spotify. Sign up below and we'll send you the link when it's live.</p>
+    <p data-after-launch="A new episode every Wednesday morning on Spotify.">The Amber &amp; Ember podcast starts Wednesday, January 6, on Spotify. Sign up below and we'll send you the link when it's live.</p>
   </div>
 
+  <section class="spotlight" aria-label="Podcast episodes">
+    <div class="spot-main" id="epMain">
+      <img src="podcast-cover.jpg" width="640" height="640" alt="Ask It Anyway podcast cover" />
+      <div>
+        <div class="hub-card-label" data-ep="label">First episode, Wednesday, January 6</div>
+        <h2 data-ep="title">Why We're Doing This</h2>
+        <p data-ep="part">The intro, 1 Peter 2:2</p>
+        <div class="spot-actions">
+          <a data-ae-link="spotify" class="btn-primary" hidden>Listen on Spotify</a>
+          <a href="#signup" class="btn-ghost" data-after-launch="Get Updates by Email">Tell Me When It's Out</a>
+        </div>
+      </div>
+    </div>
+    <div class="spot-side">
+      <div class="hub-card" id="epNext">
+        <div class="hub-card-label" data-ep="label">Coming Wednesday, January 13</div>
+        <h3 class="hub-card-title" data-ep="title">Why God Gave Us a Book</h3>
+        <p class="hub-card-desc" data-ep="part">Series 1, Episode 1</p>
+      </div>
+      <div class="hub-card" id="epLast" hidden>
+        <div class="hub-card-label" data-ep="label">Last week's episode</div>
+        <h3 class="hub-card-title" data-ep="title"></h3>
+        <p class="hub-card-desc" data-ep="part"></p>
+      </div>
+    </div>
+    <p class="spot-more"><a data-ae-link="spotify" class="topic-btn" hidden>Check out our Spotify for more</a></p>
+  </section>
+
   <section>
-    <div class="coming-panel">
-      <div class="coming-panel-left">
+    <div class="podcast-about">
+      <div>
         <div class="section-eyebrow">What to Expect</div>
         <h2 class="section-heading">Weekly teaching.<br>Direct, not diluted.</h2>
         <p class="section-body">Short, weekly episodes (fifteen to twenty minutes) of direct Bible teaching, aimed especially at young believers but open to any Christian who wants to grow. Not a panel of experts with polished takes. Scripture presented plainly, straight from the King James Bible, trusting the Holy Spirit to do the convicting.</p>
         <p class="section-body" style="margin-top:1.25rem;">Topics will cover Christian standards, the workplace, marriage, and what the Bible actually says about how to live, not just what we want it to say.</p>
         <p class="section-body" style="margin-top:1.25rem;">Got something you want us to cover? <a href="mailto:office@amberandember.org?subject=Podcast%20Topic%20Suggestion&body=I'd%20like%20to%20hear%20a%20podcast%20episode%20about..." style="color:var(--amber);">Request a topic</a>.</p>
       </div>
-      <div class="coming-panel-aside">
-        <p>Sign up to hear when we launch</p>
-        <a data-ae-link="spotify" class="btn-primary" style="font-size:0.72rem;padding:0.7rem 1.5rem;margin-bottom:0.75rem;" hidden>Listen on Spotify</a>
-        <a href="#signup" class="btn-primary" style="font-size:0.72rem;padding:0.7rem 1.5rem;">Notify Me</a>
-      </div>
-    </div>
-  </section>
-
-  <hr class="rule" />
-
-  <section>
-    <div class="section-eyebrow">First Episodes</div>
-    <div class="hub-grid hub-grid-2col">
-      <div class="hub-card">
-        <div class="hub-card-label">Wednesday, January 6</div>
-        <div class="hub-card-title">Why We're Doing This</div>
-        <p class="hub-card-desc" style="margin-bottom:0;">The intro</p>
-      </div>
-      <div class="hub-card">
-        <div class="hub-card-label">Wednesday, January 13</div>
-        <div class="hub-card-title">Why God Gave Us a Book</div>
-        <p class="hub-card-desc" style="margin-bottom:0;">Series 1, Episode 1</p>
-      </div>
     </div>
   </section>
 
   <section class="contact" id="signup">
     <div class="section-eyebrow">Stay Connected</div>
-    <h2 class="section-heading">Hear the first episode when it's out.</h2>
-    <p class="section-body">Leave your email and we'll send you the link the day the podcast goes live.</p>
+    <h2 class="section-heading" data-after-launch="Stay in the loop.">Hear the first episode when it's out.</h2>
+    <p class="section-body" data-after-launch="Leave your email and we'll let you know when there's something new.">Leave your email and we'll send you the link the day the podcast goes live.</p>
     <form class="contact-form seva-form"
           action="https://app.kit.com/forms/9544084/subscriptions"
           method="post"
@@ -118,7 +123,8 @@
     <a href="index.html" class="footer-brand"><img src="logo-name.png" width="799" height="97" alt="Amber &amp; Ember" loading="lazy" /></a>
     <p style="font-size:0.75rem;color:rgba(250,246,238,0.25);">&copy; Amber &amp; Ember</p>
   </footer>
-  <script src="links.js"></script>
+  <script src="podcast.js"></script>
+  <script src="links.js?v=2"></script>
 
   <script>
     function toggleNav() { document.getElementById('navLinks').classList.toggle('open'); }

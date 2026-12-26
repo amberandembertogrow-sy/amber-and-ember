@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;1,400;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <link rel="canonical" href="https://amberandember.org/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Amber &amp; Ember" />
@@ -111,13 +111,13 @@
     <div class="podcast-anchor">
       <div class="podcast-anchor-art"><img src="podcast-cover.jpg" width="640" height="640" alt="Ask It Anyway podcast cover" /></div>
       <div class="podcast-anchor-body">
-        <div class="podcast-anchor-eyebrow">Podcast, starts January 6</div>
+        <div class="podcast-anchor-eyebrow" data-ep-home>Podcast, starts January 6</div>
         <h2 class="podcast-anchor-title">Ask It Anyway</h2>
         <p class="podcast-anchor-desc">Fifteen to twenty minutes a week of plain Bible teaching from the King James, for young believers and any Christian who wants to grow.</p>
         <div class="podcast-anchor-links">
           <a data-ae-link="spotify" class="podcast-link" hidden>Listen on Spotify</a>
           <a href="podcast.html" class="podcast-link">About the Podcast</a>
-          <a href="podcast.html#signup" class="podcast-link">Tell Me When It's Out</a>
+          <a href="podcast.html#signup" class="podcast-link" data-after-launch="Get Updates by Email">Tell Me When It's Out</a>
         </div>
       </div>
     </div>
@@ -125,7 +125,6 @@
 
   <!-- 3. THE WORK -->
   <section class="hp-work" id="the-work" style="padding-top:0;">
-    <div class="hp-work-label">The Work</div>
     <div class="hp-work-grid">
       <div class="hp-pillar">
         <img src="work-support.jpg" class="hp-pillar-img" alt="A missions team working together on a construction site" />
@@ -149,8 +148,7 @@
   </section>
 
   <!-- 3.5 WAYS TO SERVE -->
-  <section style="background:var(--parchment);padding-top:0;">
-    <div class="section-eyebrow">Ways to Serve</div>
+  <section class="home-flow">
     <h2 class="section-heading" style="max-width:30ch;margin:0 auto 1.5rem;">Give, get help, or get involved.</h2>
     <div class="together-grid">
       <div class="together-card">
@@ -172,8 +170,7 @@
   </section>
 
   <!-- 4. WE CAN SUCCEED TOGETHER -->
-  <section style="background:var(--parchment);">
-    <div class="section-eyebrow">We Can Succeed Together</div>
+  <section class="home-flow">
     <h2 class="section-heading" style="max-width:30ch;margin:0 auto 1.5rem;">You weren&rsquo;t meant to grow on your own.</h2>
     <p class="section-body" style="max-width:56ch;margin:0 auto;">Wherever you are in your walk with God, the way forward looks the same. Get into the Word, ask honest questions, and live it out alongside other believers.</p>
     <div class="together-grid">
@@ -256,7 +253,8 @@
       <p class="hp-footer-copy">&copy; Amber &amp; Ember</p>
     </div>
   </footer>
-  <script src="links.js"></script>
+  <script src="podcast.js"></script>
+  <script src="links.js?v=2"></script>
 
   <script>
     function toggleNav() {

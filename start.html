@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;1,400;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <link rel="canonical" href="https://amberandember.org/start.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Amber &amp; Ember" />
@@ -64,16 +64,22 @@
   </div>
 
   <section style="background:var(--cream);">
-    <div class="involvement-grid" style="grid-template-columns: repeat(2, 1fr);">
+    <div class="involvement-grid topic-top">
       <div class="involve-card">
         <h3>I just got saved</h3>
         <p>What actually happened, what to expect, and where to open your Bible first.</p>
-        <a href="just-got-saved.html" class="involve-link">Start Reading</a>
+        <div class="topic-actions">
+          <a href="just-got-saved.html" class="topic-btn" aria-label="Read: I just got saved">Read</a>
+          <button type="button" class="topic-btn topic-watch" data-watch="just-got-saved" data-title="I just got saved" disabled>Video coming soon</button>
+        </div>
       </div>
       <div class="involve-card">
         <h3>I've been saved a while, but I'm dry</h3>
         <p>You don't need to start over. Let the Holy Spirit revive you.</p>
-        <a href="im-dry.html" class="involve-link">Come Back to It</a>
+        <div class="topic-actions">
+          <a href="im-dry.html" class="topic-btn" aria-label="Read: I've been saved a while, but I'm dry">Read</a>
+          <button type="button" class="topic-btn topic-watch" data-watch="im-dry" data-title="I've been saved a while, but I'm dry" disabled>Video coming soon</button>
+        </div>
       </div>
     </div>
   </section>
@@ -84,48 +90,69 @@
       <h2 class="section-heading">Seven places to start, in whatever order you need them.</h2>
     </div>
     <div class="start-grid">
-      <a href="what-is-salvation.html" class="hub-card">
+      <div class="hub-card topic-card">
         <div class="hub-card-label">Doctrine</div>
         <div class="hub-card-title">What Is Salvation All About?</div>
         <p class="hub-card-desc">Why we need it, and who gets to decide.</p>
-        <span class="hub-card-cta">Read</span>
-      </a>
-      <a href="just-got-saved.html" class="hub-card">
+        <div class="topic-actions">
+          <a href="what-is-salvation.html" class="topic-btn" aria-label="Read: What Is Salvation All About?">Read</a>
+          <button type="button" class="topic-btn topic-watch" data-watch="what-is-salvation" data-title="What Is Salvation All About?" disabled>Video coming soon</button>
+        </div>
+      </div>
+      <div class="hub-card topic-card">
         <div class="hub-card-label">New Believers</div>
         <div class="hub-card-title">I Just Got Saved</div>
         <p class="hub-card-desc">What happened to you, and where to go from here.</p>
-        <span class="hub-card-cta">Read</span>
-      </a>
-      <a href="what-do-i-believe.html" class="hub-card">
+        <div class="topic-actions">
+          <a href="just-got-saved.html" class="topic-btn" aria-label="Read: I Just Got Saved">Read</a>
+          <button type="button" class="topic-btn topic-watch" data-watch="just-got-saved" data-title="I Just Got Saved" disabled>Video coming soon</button>
+        </div>
+      </div>
+      <div class="hub-card topic-card">
         <div class="hub-card-label">Doctrine</div>
         <div class="hub-card-title">What Do I Believe?</div>
         <p class="hub-card-desc">The short version, with a link to the full About page.</p>
-        <span class="hub-card-cta">Read</span>
-      </a>
-      <a href="how-to-read-the-bible.html" class="hub-card">
+        <div class="topic-actions">
+          <a href="what-do-i-believe.html" class="topic-btn" aria-label="Read: What Do I Believe?">Read</a>
+          <button type="button" class="topic-btn topic-watch" data-watch="what-do-i-believe" data-title="What Do I Believe?" disabled>Video coming soon</button>
+        </div>
+      </div>
+      <div class="hub-card topic-card">
         <div class="hub-card-label">Bible</div>
         <div class="hub-card-title">How Do I Read the Bible?</div>
         <p class="hub-card-desc">A real starting order, not Genesis on day one.</p>
-        <span class="hub-card-cta">Read</span>
-      </a>
-      <a href="how-to-pray.html" class="hub-card">
+        <div class="topic-actions">
+          <a href="how-to-read-the-bible.html" class="topic-btn" aria-label="Read: How Do I Read the Bible?">Read</a>
+          <button type="button" class="topic-btn topic-watch" data-watch="how-to-read-the-bible" data-title="How Do I Read the Bible?" disabled>Video coming soon</button>
+        </div>
+      </div>
+      <div class="hub-card topic-card">
         <div class="hub-card-label">Prayer</div>
         <div class="hub-card-title">How Do I Pray?</div>
         <p class="hub-card-desc">It's not a performance. Just talking to God, honestly.</p>
-        <span class="hub-card-cta">Read</span>
-      </a>
-      <a href="understanding-salvation.html" class="hub-card">
+        <div class="topic-actions">
+          <a href="how-to-pray.html" class="topic-btn" aria-label="Read: How Do I Pray?">Read</a>
+          <button type="button" class="topic-btn topic-watch" data-watch="how-to-pray" data-title="How Do I Pray?" disabled>Video coming soon</button>
+        </div>
+      </div>
+      <div class="hub-card topic-card">
         <div class="hub-card-label">Doctrine</div>
         <div class="hub-card-title">Understanding Salvation</div>
         <p class="hub-card-desc">What actually happens when someone is saved.</p>
-        <span class="hub-card-cta">Read</span>
-      </a>
-      <a href="understanding-the-holy-spirit.html" class="hub-card">
+        <div class="topic-actions">
+          <a href="understanding-salvation.html" class="topic-btn" aria-label="Read: Understanding Salvation">Read</a>
+          <button type="button" class="topic-btn topic-watch" data-watch="understanding-salvation" data-title="Understanding Salvation" disabled>Video coming soon</button>
+        </div>
+      </div>
+      <div class="hub-card topic-card">
         <div class="hub-card-label">Doctrine</div>
         <div class="hub-card-title">Understanding the Holy Spirit</div>
         <p class="hub-card-desc">Not a feeling. A real Person, doing real work in you.</p>
-        <span class="hub-card-cta">Read</span>
-      </a>
+        <div class="topic-actions">
+          <a href="understanding-the-holy-spirit.html" class="topic-btn" aria-label="Read: Understanding the Holy Spirit">Read</a>
+          <button type="button" class="topic-btn topic-watch" data-watch="understanding-the-holy-spirit" data-title="Understanding the Holy Spirit" disabled>Video coming soon</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -145,11 +172,56 @@
     </form>
   </section>
 
+  <dialog class="topic-dialog" id="topicDialog" aria-labelledby="topicTitle">
+    <button type="button" class="topic-close" aria-label="Close video">&times;</button>
+    <div class="watch-player" id="topicPlayer"></div>
+    <h2 id="topicTitle"></h2>
+    <a class="topic-btn" id="topicRead" href="#">Read it instead</a>
+  </dialog>
+
   <footer style="background:var(--charcoal);padding:2rem 4rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
     <a href="index.html" class="footer-brand"><img src="logo-name.png" width="799" height="97" alt="Amber &amp; Ember" loading="lazy" /></a>
     <p style="font-size:0.75rem;color:rgba(250,246,238,0.25);">&copy; Amber &amp; Ember</p>
   </footer>
-  <script src="links.js"></script>
+  <script src="links.js?v=2"></script>
+  <script>
+    // Paste a topic's YouTube video ID here and its Watch button turns on. Blank shows "Video coming soon".
+    var TOPIC_VIDEOS = {
+      'just-got-saved': '',
+      'im-dry': '',
+      'what-is-salvation': '',
+      'what-do-i-believe': '',
+      'how-to-read-the-bible': '',
+      'how-to-pray': '',
+      'understanding-salvation': '',
+      'understanding-the-holy-spirit': ''
+    };
+    (function () {
+      var dialog = document.getElementById('topicDialog'), player = document.getElementById('topicPlayer');
+      document.querySelectorAll('[data-watch]').forEach(function (btn) {
+        var slug = btn.getAttribute('data-watch'), id = TOPIC_VIDEOS[slug], title = btn.getAttribute('data-title');
+        if (!id) return;
+        btn.disabled = false;
+        btn.textContent = 'Watch';
+        btn.setAttribute('aria-label', 'Watch: ' + title);
+        btn.addEventListener('click', function () {
+          var f = document.createElement('iframe');
+          f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&playsinline=1&autoplay=1';
+          f.title = title;
+          f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+          f.allowFullscreen = true;
+          f.referrerPolicy = 'strict-origin-when-cross-origin';
+          player.replaceChildren(f);
+          document.getElementById('topicTitle').textContent = title;
+          document.getElementById('topicRead').href = slug + '.html';
+          dialog.showModal();
+        });
+      });
+      dialog.addEventListener('close', function () { player.replaceChildren(); });
+      dialog.querySelector('.topic-close').addEventListener('click', function () { dialog.close(); });
+      dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+    })();
+  </script>
 
   <script>
     function toggleNav() { document.getElementById('navLinks').classList.toggle('open'); }
