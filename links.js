@@ -38,6 +38,54 @@ var AE_LINKS = {
   (footer.querySelector('.hp-footer-bottom') || footer).appendChild(row);
 })();
 
+// Sign-ups from the Facebook ad go to their own Kit form, so that form's subscriber count is the ad's result.
+// The ad link carries utm_source=facebook and a utm_campaign that starts with "grow-". It sticks until the tab is closed.
+(function () {
+  var AD_FORM = { id: '10384193', uid: '133aa2f122' };
+  var q = new URLSearchParams(location.search), fromAd = false;
+  try {
+    if (q.get('utm_source') === 'facebook' && /^grow-/.test(q.get('utm_campaign') || '')) sessionStorage.setItem('ae-from-ad', '1');
+    fromAd = sessionStorage.getItem('ae-from-ad') === '1';
+  } catch (e) {
+    fromAd = q.get('utm_source') === 'facebook' && /^grow-/.test(q.get('utm_campaign') || '');
+  }
+  if (!fromAd) return;
+  document.querySelectorAll('form[data-sv-form="9544084"]').forEach(function (form) {
+    form.action = 'https://app.kit.com/forms/' + AD_FORM.id + '/subscriptions';
+    form.setAttribute('data-sv-form', AD_FORM.id);
+    form.setAttribute('data-uid', AD_FORM.uid);
+  });
+})();
+
+// Email sign-ups: send to Kit in the background and answer on the page, so nobody lands on Kit's own page.
+// If that fails, the form goes to Kit the ordinary way.
+document.querySelectorAll('form[data-sv-form]').forEach(function (form) {
+  var note = document.createElement('p');
+  note.className = 'signup-note';
+  note.setAttribute('role', 'status');
+  form.insertAdjacentElement('afterend', note);
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    var btn = form.querySelector('button');
+    if (btn.disabled) return;
+    btn.disabled = true;
+    note.textContent = '';
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        btn.disabled = false;
+        if (d.status === 'success') {
+          form.hidden = true;
+          note.textContent = 'One more step. Open the email we just sent you and tap "Confirm your subscription". Check spam or promotions if you don\'t see it.';
+        } else if (d.status === 'failed' && d.errors && d.errors.fields && d.errors.fields.indexOf('email_address') > -1) {
+          note.textContent = 'That email address doesn\'t look right. Check it and try again.';
+        } else form.submit();
+      })
+      .catch(function () { btn.disabled = false; form.submit(); });
+  }, true);
+});
+
 // Chat button: use the coal flame and the site's ember orange instead of the picture and blue set in Botpress.
 window.addEventListener('load', function () {
   var bp = window.botpress;
