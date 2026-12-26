@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="favicon.png?v=2" />
 </head>
-<body>
+<body class="map-page">
 
   <nav>
     <a href="index.html" class="nav-logo" aria-label="Amber &amp; Ember, home"><img src="logo-flame.png" class="logo-flame" width="138" height="200" alt="" /><img src="logo-name.png" class="logo-name" width="799" height="97" alt="Amber &amp; Ember" /></a>
@@ -56,15 +56,25 @@
     </button>
   </nav>
 
-  <section class="trips-hero" style="background-image:url('upcoming-missions-map.png');">
-    <div class="trips-hero-inner">
-      <h1 class="trips-hero-title">Upcoming Missions</h1>
-      <p>Where the team is headed next. Tap a trip to see the details.</p>
+  <section class="trip-map">
+    <div class="trip-map-head">
+      <h1>Upcoming Missions</h1>
+      <p>Pick a pin to see the trip.</p>
+      <ul class="trip-map-key">
+        <li><span class="pin-dot"></span>Coming up</li>
+        <li><span class="pin-dot been"></span>Where we've been</li>
+      </ul>
     </div>
-  </section>
-
-  <section>
-    <div class="trips-grid" id="tripsGrid"></div>
+    <div class="trip-map-stage" id="mapStage">
+      <div class="trip-map-scroll" id="mapScroll">
+        <div class="trip-map-world" id="mapWorld"><img src="world-map.svg" width="1800" height="705" alt="World map" draggable="false" /></div>
+      </div>
+      <div class="trip-pop" id="tripPop" hidden></div>
+      <div class="trip-map-zoom">
+        <button type="button" id="mapOut" aria-label="Zoom out">&minus;</button>
+        <button type="button" id="mapIn" aria-label="Zoom in">+</button>
+      </div>
+    </div>
   </section>
 
   <!-- TRIP DETAIL MODAL -->
@@ -87,7 +97,7 @@
     <a href="index.html" class="footer-brand"><img src="logo-name.png" width="799" height="97" alt="Amber &amp; Ember" loading="lazy" /></a>
     <p style="font-size:0.75rem;color:rgba(250,246,238,0.25);">&copy; Amber &amp; Ember</p>
   </footer>
-  <script src="links.js?v=2"></script>
+  <script src="links.js?v=3"></script>
 
   <script>
     function toggleNav() { document.getElementById('navLinks').classList.toggle('open'); }
@@ -105,10 +115,13 @@
       }
     };
 
+    // One entry per trip. lat and lon place the pin.
+    // The pin is green until the "over" date, then turns red by itself.
     var TRIPS = [
       {
         id: 'belize-2027',
-        status: 'Upcoming',
+        place: 'Belize City', lat: 17.50, lon: -88.19,
+        over: '2027-03-01',
         date: 'February 2027',
         location: 'Belize',
         title: 'Belize Church Support',
@@ -124,16 +137,125 @@
       }
     ];
 
-    function renderTiles() {
-      var grid = document.getElementById('tripsGrid');
-      grid.innerHTML = TRIPS.map(function(t) {
-        return '<button class="trip-tile" style="background-image:url(\'' + t.image + '\');" onclick="openTripModal(\'' + t.id + '\')">' +
-          '<span class="trip-tile-status">' + t.status + '</span>' +
-          '<span class="trip-tile-date">' + t.date + '</span>' +
-          '<span class="trip-tile-title">' + t.location + '</span>' +
-        '</button>';
-      }).join('');
-    }
+    TRIPS.forEach(function(t) {
+      t.been = new Date() >= new Date(t.over + 'T00:00:00');
+      t.status = t.been ? 'Completed' : 'Upcoming';
+    });
+
+    // World map: covers 84 north to 57 south
+    (function() {
+      var stage = document.getElementById('mapStage'), scroll = document.getElementById('mapScroll');
+      var world = document.getElementById('mapWorld'), pop = document.getElementById('tripPop');
+      var zoomIn = document.getElementById('mapIn'), zoomOut = document.getElementById('mapOut');
+      var zoom = 1, steps = [1, 1.6, 2.5, 4, 6], shown = null, timer = null, base = 0;
+
+      TRIPS.forEach(function(t) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'trip-pin' + (t.been ? ' been' : '');
+        b.style.left = (t.lon + 180) / 360 * 100 + '%';
+        b.style.top = (84 - t.lat) / 141 * 100 + '%';
+        b.setAttribute('aria-label', t.place + ', ' + t.date + ', ' + t.status);
+        b.innerHTML = '<svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 39C16 39 30 24 30 15A14 14 0 1 0 2 15C2 24 16 39 16 39Z" fill="var(--pin)" stroke="#fff" stroke-width="2"/>' +
+          (t.been ? '<path d="M10 15.5l4.2 4.2L22.5 11" fill="none" stroke="#fff" stroke-width="3"/>' : '<circle cx="16" cy="15" r="5" fill="#fff"/>') +
+          '</svg><span class="trip-pin-name">' + t.place + '</span>';
+        b.addEventListener('pointerenter', function(e) { if (e.pointerType === 'mouse') show(t); });
+        b.addEventListener('pointerleave', function(e) { if (e.pointerType === 'mouse') later(); });
+        b.addEventListener('focus', function() { if (b.matches(':focus-visible')) show(t); });
+        b.addEventListener('click', function() { show(t); });
+        t.pin = b;
+        world.appendChild(b);
+      });
+
+      function show(t) {
+        clearTimeout(timer);
+        if (shown !== t) {
+          hide();
+          shown = t;
+          t.pin.classList.add('on');
+          pop.innerHTML = '<button type="button" class="trip-tile" style="background-image:url(\'' + t.image + '\');">' +
+            '<span class="trip-tile-status' + (t.been ? ' been' : '') + '">' + t.status + '</span>' +
+            '<span class="trip-tile-date">' + t.date + '</span>' +
+            '<span class="trip-tile-title">' + t.location + '</span>' +
+            '<span class="trip-tile-more">See the trip</span></button>';
+          pop.firstChild.addEventListener('click', function() { openTripModal(t.id); });
+          pop.hidden = false;
+        }
+        place();
+      }
+      function hide() {
+        if (shown) shown.pin.classList.remove('on');
+        shown = null;
+        pop.hidden = true;
+      }
+      function later() { clearTimeout(timer); timer = setTimeout(hide, 300); }
+
+      // Keep the tile beside its pin and on the screen
+      function place() {
+        if (!shown) return;
+        var s = stage.getBoundingClientRect(), p = shown.pin.getBoundingClientRect();
+        var x = p.left - s.left + p.width / 2, y = p.top - s.top;
+        if (x < 0 || x > s.width || y + 40 < 0 || y > s.height) { hide(); return; }
+        pop.style.left = Math.max(12, Math.min(s.width - pop.offsetWidth - 12, x - pop.offsetWidth / 2)) + 'px';
+        var above = y - pop.offsetHeight - 4;
+        pop.style.top = (s.top + above > 70 ? above : y + 52) + 'px';
+      }
+
+      function size(keepX, keepY) {
+        var w = scroll.clientWidth, phone = w <= 900;
+        base = phone ? Math.max(w, window.innerHeight * 0.56 * 1800 / 705) : Math.min(w, Math.max(700, window.innerHeight - 250) * 1800 / 705);
+        world.style.width = base * zoom + 'px';
+        scroll.style.height = base * 705 / 1800 + 'px';
+        scroll.scrollLeft = keepX * world.offsetWidth - w / 2;
+        scroll.scrollTop = keepY * world.offsetHeight - scroll.clientHeight / 2;
+        scroll.classList.toggle('can-drag', scroll.scrollWidth > w + 2 || scroll.scrollHeight > scroll.clientHeight + 2);
+        zoomOut.disabled = zoom === steps[0];
+        zoomIn.disabled = zoom === steps[steps.length - 1];
+        place();
+      }
+      function middle() {
+        return [(scroll.scrollLeft + scroll.clientWidth / 2) / world.offsetWidth, (scroll.scrollTop + scroll.clientHeight / 2) / world.offsetHeight];
+      }
+      function step(d) {
+        // The first zoom in heads for the next trip
+        var c = zoom === 1 && d > 0 ? spot(shown || next) : middle();
+        zoom = steps[Math.max(0, Math.min(steps.length - 1, steps.indexOf(zoom) + d))];
+        size(c[0], c[1]);
+      }
+      function spot(t) { return [(t.lon + 180) / 360, (84 - t.lat) / 141]; }
+
+      var next = TRIPS.filter(function(t) { return !t.been; })[0] || TRIPS[0];
+      size.apply(null, spot(next));
+      zoomIn.addEventListener('click', function() { step(1); });
+      zoomOut.addEventListener('click', function() { step(-1); });
+      scroll.addEventListener('scroll', place, { passive: true });
+      var lastW = window.innerWidth;
+      window.addEventListener('resize', function() {
+        if (window.innerWidth === lastW && lastW <= 900) return; // phone address bar sliding away
+        lastW = window.innerWidth;
+        var c = middle();
+        size(c[0], c[1]);
+      });
+      pop.addEventListener('pointerenter', function() { clearTimeout(timer); });
+      pop.addEventListener('pointerleave', function(e) { if (e.pointerType === 'mouse') later(); });
+      document.addEventListener('pointerdown', function(e) {
+        if (!e.target.closest('.trip-pin, .trip-pop, .trip-modal-overlay')) hide();
+      });
+
+      // Drag to move the map with a mouse; phones already scroll it with a finger
+      var from = null;
+      scroll.addEventListener('pointerdown', function(e) {
+        if (e.pointerType !== 'mouse' || e.button || e.target.closest('.trip-pin')) return;
+        from = [e.clientX, e.clientY, scroll.scrollLeft, scroll.scrollTop];
+        scroll.classList.add('dragging');
+      });
+      window.addEventListener('pointermove', function(e) {
+        if (!from) return;
+        scroll.scrollLeft = from[2] - (e.clientX - from[0]);
+        scroll.scrollTop = from[3] - (e.clientY - from[1]);
+      });
+      window.addEventListener('pointerup', function() { from = null; scroll.classList.remove('dragging'); });
+    })();
 
     function openTripModal(id) {
       var t = TRIPS.filter(function(x) { return x.id === id; })[0];
@@ -183,7 +305,6 @@
       if (e.key === 'Escape') { closeTripModal(); closeLeaderModal(); }
     });
 
-    renderTiles();
   </script>
 
   <script src="https://cdn.botpress.cloud/webchat/v3.7/inject.js"></script>
