@@ -895,7 +895,7 @@ h1, h2, .section-heading, .hp-email-heading { text-transform: uppercase; letter-
 .hub-card:hover, .book-card:hover, .support-card:hover, .involve-card:hover, .together-card:hover, .hp-pillar:hover {
   border-color: var(--amber); box-shadow: 0 0 34px rgba(255,100,20,0.24);
 }
-.contact { background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(217,72,15,0.26), transparent 72%), linear-gradient(to bottom, transparent, rgba(11,9,8,0.9) 45%, #0B0A09); border-top: 0; }
+.contact { background: radial-gradient(ellipse 55% 48% at 50% 58%, rgba(217,72,15,0.2), transparent 100%), linear-gradient(to bottom, transparent, rgba(11,9,8,0.9) 45%, #0B0A09); border-top: 0; }
 footer, .hp-footer { background: #0B0A09 !important; border-top: 0; }
 
 /* Buttons: ember orange with dark lettering */
