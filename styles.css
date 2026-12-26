@@ -1039,3 +1039,4 @@ section { padding-top: 5rem; padding-bottom: 5rem; }
 .hub-card-title, .hub-card-desc, .hp-pillar-name, .hp-pillar-desc, .books-grid .book-desc { text-align: center; }
 .books-grid .book-card:has(.book-formats) { text-align: center; }
 .book-formats { justify-content: center; }
+.form-question { font-size: 1.05rem; font-weight: 600; color: var(--ink); text-align: center; margin: 0.5rem 0 1.1rem; }
