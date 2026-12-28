@@ -804,9 +804,16 @@ footer p { font-size: 0.75rem; color: rgba(250,246,238,0.25); letter-spacing: 0.
 
 /* ---- ACCOUNT LINKS (filled in from links.js) ---- */
 [hidden] { display: none !important; }
-.footer-social { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
-.footer-social a { font-size: 0.75rem; letter-spacing: 0.06em; color: rgba(250,246,238,0.6); text-decoration: none; transition: color 0.3s ease; }
-.footer-social a:hover { color: var(--amber); }
+.footer-social { position: relative; z-index: 1; flex: 0 0 100%; display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1rem; }
+.footer-social a { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; color: rgba(250,246,238,0.8); transition: color 0.3s ease; }
+.footer-social svg { width: 28px; height: 28px; fill: currentColor; }
+.footer-social a:hover, .footer-social a:focus-visible { color: var(--amber); }
+footer:has(.footer-social) { flex-wrap: wrap; }
+.hp-footer:has(.footer-social) { flex-flow: column; gap: 0.75rem; text-align: center; }
+.hp-footer:has(.footer-social) .hp-footer-top { flex-direction: column; align-items: center; gap: 1.25rem; margin: 0; padding: 0; border: 0; }
+.hp-footer:has(.footer-social) .hp-footer-nav { justify-content: center; }
+.hp-footer .footer-social { flex-basis: auto; margin-bottom: 0.25rem; }
+@media (max-width: 900px) { .footer-social { flex-basis: auto; width: 100%; margin-bottom: 0.5rem; } }
 
 /* ---- HOMEPAGE PODCAST CARD ---- */
 .home .hp-podcast { background: transparent; }
