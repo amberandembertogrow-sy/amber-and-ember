@@ -4,7 +4,7 @@
 var AE_EPISODES = [
   { out: '2027-01-06T06:00:00-05:00', title: "Why We're Doing This", part: 'The intro', verse: '1 Peter 2:2' },
   { out: '2027-01-13T06:00:00-05:00', title: 'Why God Gave Us a Book', part: 'Series 1, Episode 1', verse: 'John 20:31' },
-  { out: '2027-01-20T06:00:00-05:00', title: 'Faith Comes by Hearing', part: 'Series 1, Episode 2', verse: 'Romans 10:17' },
+  { out: '2027-01-20T06:00:00-05:00', title: 'Faith Comes by Hearing with John Kuhn', part: 'Series 1, Episode 2', verse: 'Romans 10:17' },
   { out: '2027-01-27T06:00:00-05:00', title: 'Reading vs. Studying', part: 'Series 1, Episode 3', verse: 'Acts 17:11' }
 ];
 
